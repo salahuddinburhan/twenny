@@ -28,5 +28,10 @@ node_modules/
 .DS_Store
 .claude/
 
-# private planning notes
+# private planning and course notes (kept locally, not published)
 PLAN.md
+madam_requirements.txt
+submission.md
+build_a_game_twenty_questions.md
+twenty_questions_game.pdf
+mockups/
