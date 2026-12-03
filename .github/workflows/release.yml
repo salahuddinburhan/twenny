@@ -22,7 +22,7 @@ jobs:
             pattern: dist/*.exe
           - os: ubuntu-22.04
             pattern: dist/*.AppImage
-          - os: macos-14          # Apple silicon
+          - os: macos-latest      # Apple silicon
             pattern: dist/*.dmg
           - os: macos-15-intel    # Intel Macs
             pattern: dist/*.dmg
