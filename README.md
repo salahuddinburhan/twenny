@@ -26,7 +26,8 @@ You don't need to install Python, Node.js or anything else. The only thing you b
 
 ### 1. Download
 
-Get the file for your computer from the **[Releases page](../../releases/latest)**:
+Open the **[Releases page](../../releases/latest)** (on GitHub: the **Releases** link on the right of the repository page).
+Under **Assets**, click the file for your computer:
 
 | Your computer | Download |
 |---|---|
@@ -37,18 +38,39 @@ Get the file for your computer from the **[Releases page](../../releases/latest)
 
 ### 2. Install
 
-**Windows:** double-click the `.exe` and follow the screens. No administrator rights needed.
-The installer is not code-signed, so Windows may say **"Windows protected your PC"**: click **More info**, then
-**Run anyway**.
+#### Windows
 
-**macOS:** open the `.dmg` and drag **Twenny** onto **Applications**. The app is not signed by Apple, so the first time:
-1. In Applications, **right-click Twenny → Open**, then **Open** again.
-2. If macOS only offers *Move to Bin / Done*: click **Done**, open **System Settings → Privacy & Security**, scroll down
-   to *"Twenny was blocked…"* and click **Open Anyway**, then **Open**.
+1. Double-click the downloaded `Twenny-<version>-Windows-Setup.exe`.
+   - Your browser may warn that the file "isn't commonly downloaded". In Edge click **⋯ → Keep → Keep anyway**;
+     in Chrome click **Keep**.
+   - The installer is not code-signed, so Windows may show a blue box **"Windows protected your PC"**:
+     click **More info**, then **Run anyway**.
+2. Follow the screens. No administrator password is needed.
+   - Tick **Create a desktop shortcut** if you want one.
+   - Click **Install**, leave **Start Twenny now** ticked, and click **Finish**.
 
-You only do this once.
+The game is installed in `%LOCALAPPDATA%\Programs\Twenny`. Windows Firewall shouldn't ask anything, because the game
+only listens on your own computer (`127.0.0.1`).
 
-**Linux:** make the AppImage executable and run it:
+#### macOS
+
+1. Double-click the downloaded `.dmg`. A window opens with **Twenny** and an **Applications** folder.
+2. Drag **Twenny** onto **Applications**, then eject the "Twenny" disk in the Finder sidebar (⏏).
+3. The app is not signed by Apple, so the **first time** you open it:
+   1. In Applications, **right-click (or Control-click) Twenny → Open**, then click **Open** again.
+   2. If macOS only offers *Move to Bin* / *Done*: click **Done**, open **System Settings → Privacy & Security**,
+      scroll down to *"Twenny was blocked…"*, click **Open Anyway**, enter your Mac password if asked, then **Open**.
+   3. If it says Twenny *"is damaged and can't be opened"*, open **Terminal**, run the line below, then try again:
+
+      ```bash
+      xattr -dr com.apple.quarantine /Applications/Twenny.app
+      ```
+
+You only do this once. After that, open Twenny from Launchpad, Spotlight or Applications like any app.
+
+#### Linux
+
+Make the AppImage executable and run it:
 
 ```bash
 chmod +x Twenny-*-x86_64.AppImage
@@ -61,8 +83,14 @@ says FUSE is missing: `sudo apt install libfuse2` (22.04) or `sudo apt install l
 ### 3. Open the game
 
 Start **Twenny** from the Start menu or desktop icon (Windows), Launchpad/Applications (macOS) or by double-clicking the
-AppImage (Linux). Your web browser opens the game, and a small **Twenny** window appears.
-**Keep that small window open while you play. Closing it stops the game.**
+AppImage (Linux).
+
+- A small **Twenny** window appears, showing the game's address (for example `http://127.0.0.1:8401`) with
+  **Open the game** and **Quit** buttons.
+- Your web browser opens the game. If it doesn't, click **Open the game**.
+
+**Keep that small window open while you play. Closing it (or clicking Quit) stops the game.** Your accounts and
+scores are kept for next time.
 
 ### 4. First time only: your key
 
@@ -139,6 +167,9 @@ Everything (your settings, the key, accounts, games and scores) is kept in one f
 Inside: `settings.json` (your key and email settings, readable only by you), `twenny.db` (accounts and scores),
 `twenny-games.db` (saved games) and `twenny.log` (for troubleshooting; it never contains your key).
 Updating the game keeps this folder.
+
+**Start over from scratch:** quit Twenny and delete that folder. This removes the saved key, accounts and scores on
+this computer.
 
 **Change your key or email later:** in the game, open **Settings → OpenAI key & email → Change key or email**.
 

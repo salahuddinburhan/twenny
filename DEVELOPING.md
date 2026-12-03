@@ -140,7 +140,24 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
-Test each installer on a **clean machine** (no Python, Node.js or Docker) before you announce a release.
+### Test the installers before a release
+
+Test each installer on a **clean machine** (no Python, Node.js or Docker), installing it the way a player would.
+A virtual machine is fine: for example Windows 11 in Parallels Desktop, VMware or VirtualBox. On an Apple-silicon Mac
+that is Windows 11 for ARM, which runs the 64-bit installer through Windows' built-in emulation.
+
+1. Get the installers **without** making a public release: on GitHub open **Actions → release → Run workflow**.
+   When the run finishes, download **installer-windows-latest** (and the others) under *Artifacts* at the bottom
+   of the run page. Each is a zip containing the installer.
+2. Install as in the player steps of [README.md](README.md) (Windows: *More info → Run anyway*).
+3. Check that:
+   - the first-run pop-up appears;
+   - a wrong key is rejected by **Test key** and a right key lets you in;
+   - you can create an account and play;
+   - both a win and a Game Over work;
+   - closing the small Twenny window stops the game;
+   - uninstalling asks **"Also remove my data?"** (Windows).
+4. When everything works, push the `v…` tag to publish the Release.
 
 ## Working rules
 
