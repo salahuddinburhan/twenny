@@ -1,0 +1,26 @@
+# Game engine (twenty/)
+langgraph>=1.2,<2
+langchain-core>=1.7,<2
+langchain-openai>=1.7,<2
+python-dotenv>=1.2
+pydantic>=2.13,<3
+
+# API (api/)
+fastapi>=0.128
+uvicorn[standard]>=0.40
+pydantic-settings>=2.14
+email-validator>=2.2
+sqlalchemy>=2.0.40,<3
+langgraph-checkpoint-sqlite>=3.0   # embedded database (default, used by the installed game)
+bcrypt>=4.2
+PyJWT>=2.10
+tzdata>=2024.1  # timezone data for Asia/Kuala_Lumpur on Windows
+
+# Optional: PostgreSQL instead of the embedded file (developers, docker compose)
+psycopg[binary]>=3.2
+psycopg-pool>=3.2
+langgraph-checkpoint-postgres>=3.0
+
+# Tests
+pytest>=8.3
+httpx>=0.28

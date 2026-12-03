@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup A — Retro '70s TV Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@400;700;800&family=Righteous&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  :root { --bg:#2B1B17; --cream:#F4E1C1; --orange:#E8702A; --mustard:#F2B134; --teal:#2A9D8F; --rust:#C1440E; }
+  body { color: var(--cream); font-family: 'Nunito', sans-serif;
+    background: radial-gradient(circle at 50% -10%, #6b3c24, var(--bg) 60%) fixed;
+    --confetti: #E8702A, #F2B134, #2A9D8F, #F4E1C1, #C1440E; }
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none;
+    background: repeating-conic-gradient(from 0deg at 50% 0%, rgba(242,177,52,.07) 0 6deg, transparent 6deg 12deg); }
+  .app { position: relative; grid-template-columns: 1.5fr 1fr; grid-template-areas: "top top" "lights lights" "stage history" "controls history"; }
+
+  .brand { font-family: 'Righteous'; font-size: clamp(1.5rem, 4vw, 2.3rem); color: var(--mustard); text-shadow: 3px 3px 0 var(--rust), 6px 6px 0 var(--teal); }
+  .cat { background: var(--teal); padding: 6px 18px; border-radius: 999px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+  .count { font-family: 'Bungee'; font-size: 1.5rem; background: #120c0a; color: var(--orange); padding: 4px 14px; border-radius: 8px; border: 3px solid var(--mustard); }
+
+  /* Marquee of 20 bulbs */
+  .lights-wrap { background: var(--rust); border-radius: 999px; padding: 12px 20px; border: 4px solid var(--mustard); box-shadow: inset 0 0 0 4px #7a2a0a, 0 6px 0 #120c0a; }
+  .light { width: 26px; height: 26px; border-radius: 50%; background: #5a2a18; box-shadow: inset 0 -3px 0 rgba(0,0,0,.35); transition: background .3s, box-shadow .3s; }
+  .light.on { background: radial-gradient(circle at 35% 35%, #fff6c8, var(--mustard) 60%); box-shadow: 0 0 12px var(--mustard), 0 0 24px rgba(242,177,52,.55); }
+  body.won .light { animation: chase .8s steps(1) infinite; animation-delay: calc(var(--i) * .08s); }
+  @keyframes chase { 0%,49% { background: radial-gradient(circle at 35% 35%, #fff, var(--mustard) 60%); box-shadow: 0 0 18px var(--mustard); } 50%,100% { background: #5a2a18; box-shadow: none; } }
+
+  .stage { border: 6px solid var(--mustard); border-radius: 28px 28px 10px 10px;
+    background: radial-gradient(ellipse at 50% 115%, rgba(232,112,42,.45), transparent 60%), linear-gradient(#3d261d, #24160f); box-shadow: 0 8px 0 #120c0a; }
+  /* side drapes close in on a loss */
+  .drape { position: absolute; top: 0; bottom: 0; width: 34px; z-index: 2; transition: width 1.1s cubic-bezier(.5,0,.3,1);
+    background: repeating-linear-gradient(90deg, #8c1c0c 0 10px, #b8321a 10px 20px); box-shadow: 0 0 20px rgba(0,0,0,.6); }
+  .drape.l { left: 0; } .drape.r { right: 0; }
+  body.lost .drape { width: 22%; }
+
+  .bubble { background: var(--cream); color: var(--bg); font-family: 'Righteous'; font-size: 1.4rem; padding: 12px 22px; border-radius: 22px; border: 4px solid var(--bg); box-shadow: 5px 5px 0 var(--orange); }
+  .bubble::after { content: ""; position: absolute; left: 30%; bottom: -16px; border: 10px solid transparent; border-top-color: var(--bg); }
+  [data-mood=yes] .bubble, [data-mood=correct] .bubble { background: var(--teal); color: #fff; }
+  [data-mood=no] .bubble, [data-mood=wrong] .bubble { background: var(--rust); color: #fff; }
+  [data-mood=sometimes] .bubble { background: var(--mustard); }
+  [data-mood=hint] .bubble { background: #fff6c8; font-size: 1.05rem; }
+
+  .face { border-radius: 14px; border: 5px solid var(--bg); box-shadow: 6px 6px 0 #120c0a; }
+  .face.front { background: repeating-linear-gradient(45deg, var(--mustard) 0 14px, #e9a521 14px 28px); font-family: 'Bungee'; font-size: 4rem; color: var(--rust); text-shadow: 3px 3px 0 var(--cream); }
+  .face.back { background: var(--cream); color: var(--bg); }
+  .face.back small { text-transform: uppercase; letter-spacing: .15em; font-weight: 800; color: var(--rust); }
+  #secret { font-family: 'Righteous'; font-size: 2rem; color: var(--teal); }
+  .score { font-family: 'Bungee'; font-size: 1.1rem; color: var(--orange); }
+  body.lost .card { filter: drop-shadow(0 0 30px rgba(255,246,200,.6)); }
+
+  .banner { font-family: 'Righteous'; font-size: 2.3rem; color: var(--mustard); background: var(--rust); padding: 4px 26px; border: 4px solid var(--mustard); border-radius: 12px; text-shadow: 3px 3px 0 var(--bg); animation: drop .7s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes drop { from { transform: translate(-50%, -120px) rotate(-8deg); } to { transform: translate(-50%, 0) rotate(-3deg); } }
+  .banner { transform: translateX(-50%) rotate(-3deg); }
+
+  .history { background: #3a241c; border: 4px dashed var(--mustard); border-radius: 18px; padding: 16px; }
+  .history h3 { font-family: 'Righteous'; color: var(--mustard); letter-spacing: .1em; }
+  .msg .text { padding: 8px 14px; border-radius: 14px; font-weight: 700; }
+  .msg.host .text { background: var(--cream); color: var(--bg); border-bottom-left-radius: 2px; }
+  .msg.player .text { background: var(--teal); color: #fff; border-bottom-right-radius: 2px; }
+  .msg.host.no .text, .msg.host.wrong .text, .msg.host.lose .text { background: var(--rust); color: #fff; }
+  .msg.host.yes .text, .msg.host.correct .text { background: var(--mustard); color: var(--bg); }
+  .msg.player.guess .text { background: var(--orange); }
+
+  .controls { background: #3a241c; padding: 14px; border-radius: 18px; border: 4px solid var(--teal); }
+  .toggle button { border: 3px solid var(--bg); background: var(--cream); color: var(--bg); padding: 8px 16px; font-weight: 800; }
+  .toggle button:first-child { border-radius: 999px 0 0 999px; } .toggle button:last-child { border-radius: 0 999px 999px 0; }
+  .toggle button.on { background: var(--orange); color: #fff; }
+  .controls input { padding: 12px 16px; border-radius: 999px; border: 3px solid var(--bg); background: var(--cream); font: 700 1rem 'Nunito'; color: var(--bg); }
+  #send, .end button { font-family: 'Righteous'; font-size: 1.1rem; background: var(--orange); color: #fff; border: 3px solid var(--bg); border-radius: 999px; padding: 10px 22px; box-shadow: 0 5px 0 var(--bg); }
+  #send:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--bg); }
+  #hint { font-weight: 800; background: var(--mustard); color: var(--bg); border: 3px solid var(--bg); border-radius: 999px; padding: 10px 16px; box-shadow: 0 5px 0 var(--bg); }
+  .end a { color: var(--mustard); font-family: 'Righteous'; font-size: 1.1rem; }
+</style>
+</head>
+<body>
+<script>window.THEME = { winText: '★ WINNER! ★', loseText: 'WAH-WAH-WAAAH…' };</script>
+<div class="app">
+  <header class="top">
+    <div class="brand">Twenty Questions!</div>
+    <div class="cat">Category: <span id="category">Animal</span></div>
+    <div class="count"><span id="used">0</span>/20</div>
+  </header>
+
+  <section class="lights-wrap" aria-label="Turns used"><div id="lights" class="lights"></div></section>
+
+  <section class="stage" id="stage" data-mood="idle">
+    <div class="drape l"></div><div class="drape r"></div>
+    <div class="banner" id="banner"></div>
+    <div class="bubble" id="bubble" aria-live="polite"></div>
+    <div class="host" aria-label="Host">
+      <svg viewBox="0 0 200 240">
+        <path d="M30 240 Q40 170 100 165 Q160 170 170 240Z" fill="#C1440E"/>
+        <path d="M100 168 L82 240 H118Z" fill="#F4E1C1"/>
+        <rect x="88" y="140" width="24" height="30" fill="#D9A06A"/>
+        <circle cx="100" cy="78" r="66" fill="#7A4523" stroke="#120c0a" stroke-width="3"/>
+        <circle cx="42" cy="98" r="26" fill="#7A4523" stroke="#120c0a" stroke-width="3"/><circle cx="158" cy="98" r="26" fill="#7A4523" stroke="#120c0a" stroke-width="3"/>
+        <ellipse cx="100" cy="102" rx="44" ry="52" fill="#E8B07A"/>
+        <rect x="56" y="88" width="10" height="34" rx="5" fill="#3B2314"/><rect x="134" y="88" width="10" height="34" rx="5" fill="#3B2314"/>
+        <rect class="brow brow-l" x="70" y="76" width="22" height="6" rx="3" fill="#3B2314"/>
+        <rect class="brow brow-r" x="108" y="76" width="22" height="6" rx="3" fill="#3B2314"/>
+        <ellipse cx="81" cy="94" rx="9" ry="10" fill="#fff"/><ellipse cx="119" cy="94" rx="9" ry="10" fill="#fff"/>
+        <g class="pupils"><circle cx="81" cy="95" r="4.5" fill="#2B1B17"/><circle cx="119" cy="95" r="4.5" fill="#2B1B17"/></g>
+        <path d="M100 100 Q107 112 98 114" stroke="#B9804F" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M76 122 Q100 108 124 122 Q112 128 100 122 Q88 128 76 122Z" fill="#3B2314"/>
+        <path class="m m-smile" d="M86 132 Q100 142 114 132" stroke="#7A2E12" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path class="m m-grin" d="M82 128 Q100 154 118 128Z" fill="#7A2E12"/>
+        <path class="m m-frown" d="M86 140 Q100 128 114 140" stroke="#7A2E12" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path class="m m-flat" d="M88 134 H112" stroke="#7A2E12" stroke-width="4" stroke-linecap="round"/>
+        <path class="m m-wavy" d="M82 134 q6 -6 12 0 t12 0 t12 0" stroke="#7A2E12" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <ellipse class="m m-o" cx="100" cy="135" rx="6" ry="7" fill="#7A2E12"/>
+        <path d="M84 178 L100 188 L116 178 L116 198 L100 188 L84 198Z" fill="#F2B134" stroke="#2B1B17" stroke-width="2"/>
+        <rect x="150" y="150" width="8" height="60" rx="4" fill="#555" transform="rotate(-20 154 180)"/>
+        <ellipse cx="146" cy="146" rx="13" ry="16" fill="#aaa" stroke="#555" stroke-width="2" transform="rotate(-20 146 146)"/>
+      </svg>
+    </div>
+    <div class="card" id="card">
+      <div class="card-inner">
+        <div class="face front">?</div>
+        <div class="face back"><small>The answer is</small><strong id="secret"></strong><div class="score">SCORE <span id="score">0</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="history"><h3>ON-AIR TRANSCRIPT</h3><ol id="history"></ol></section>
+
+  <form class="controls" id="form">
+    <div class="toggle"><button type="button" data-mode="ask" class="on">Ask</button><button type="button" data-mode="guess">Guess</button></div>
+    <input id="text" maxlength="200" autocomplete="off">
+    <span id="counter">0/200</span>
+    <button id="send" type="submit">Ask</button>
+    <button id="hint" type="button">💡 Hint</button>
+  </form>
+  <div class="end"><button type="button" data-act="reset">Play again</button><a href="#">Leaderboard →</a></div>
+</div>
+
+<div id="toast" role="status"></div>
+<aside class="demo"><b>Mockup controls</b> (fake data)
+  <div><button data-mood-btn="thinking">Thinking</button><button data-mood-btn="yes">Yes</button><button data-mood-btn="no">No</button><button data-mood-btn="sometimes">Sometimes</button><button data-mood-btn="unsure">Unsure</button><button data-mood-btn="hint">Hint</button><button data-mood-btn="wrong">Wrong guess</button></div>
+  <div><button data-act="ten">Unlock hint</button><button data-act="win">Fake win</button><button data-act="lose">Fake lose</button><button data-act="reset">Reset</button></div>
+  <a href="index.html">← All directions</a> · Tip: guess "penguin" to win
+</aside>
+<script src="shared.js"></script>
+</body>
+</html>

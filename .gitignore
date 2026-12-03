@@ -1,0 +1,29 @@
+# secrets and local settings
+.env
+.env.*
+!.env.example
+settings.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# outputs
+reports/
+build/
+dist/
+*.db
+*.db-shm
+*.db-wal
+
+# Node / Nuxt
+node_modules/
+.nuxt/
+.output/
+.data/
+
+# OS / editors
+.DS_Store
+.claude/

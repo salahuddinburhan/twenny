@@ -1,0 +1,111 @@
+/* Shared mechanics for all three mockups. Each theme file adds its own look. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .45; }
+
+.app { display: grid; gap: 18px; max-width: 1200px; margin: 0 auto; padding: 20px 20px 160px; }
+.top { grid-area: top; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.lights-wrap { grid-area: lights; }
+.stage { grid-area: stage; position: relative; overflow: hidden; min-height: 400px;
+  display: grid; grid-template-areas: "bubble bubble" "host card"; gap: 16px; place-items: center; padding: 28px 24px; }
+.history { grid-area: history; display: flex; flex-direction: column; min-height: 0; }
+.history h3 { margin: 0 0 10px; }
+.controls, .end { grid-area: controls; }
+
+.bubble { grid-area: bubble; position: relative; z-index: 2; transition: opacity .3s; }
+.host { grid-area: host; position: relative; z-index: 0; }
+.card { grid-area: card; position: relative; z-index: 3; }
+.banner { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 4; white-space: nowrap; }
+.banner:empty { display: none; }
+body.won .bubble, body.lost .bubble { opacity: 0; }
+
+#history { list-style: none; margin: 0; padding: 0; overflow: auto; max-height: 470px; display: flex; flex-direction: column; gap: 8px; }
+.msg { display: flex; flex-direction: column; max-width: 85%; }
+.msg.player { align-self: flex-end; text-align: right; }
+.msg .who { font-size: .68rem; letter-spacing: .14em; opacity: .75; }
+
+.lights { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.controls input { flex: 1 1 220px; min-width: 0; }
+.toggle { display: inline-flex; }
+#counter { font-size: .8rem; opacity: .7; min-width: 56px; }
+.end { display: none; gap: 12px; justify-content: center; align-items: center; }
+body.won .controls, body.lost .controls { display: none; }
+body.won .end, body.lost .end { display: flex; }
+body.busy #send::after { content: " …"; }
+
+/* ---------- Host avatar: one SVG, mouths/brows/pupils swap by mood ---------- */
+.host svg { width: 200px; height: auto; display: block; transform-origin: 50% 90%; }
+.host .m { display: none; }
+[data-mood=idle] .m-smile, [data-mood=hint] .m-smile,
+[data-mood=yes] .m-grin, [data-mood=correct] .m-grin,
+[data-mood=no] .m-frown, [data-mood=wrong] .m-frown, [data-mood=lose] .m-frown,
+[data-mood=sometimes] .m-wavy, [data-mood=unsure] .m-flat, [data-mood=thinking] .m-o { display: inline; }
+
+.brow { transform-box: fill-box; transform-origin: center; transition: transform .3s; }
+[data-mood=no] .brow-l, [data-mood=wrong] .brow-l { transform: translateY(3px) rotate(18deg); }
+[data-mood=no] .brow-r, [data-mood=wrong] .brow-r { transform: translateY(3px) rotate(-18deg); }
+[data-mood=sometimes] .brow-l, [data-mood=unsure] .brow-l { transform: translateY(-6px) rotate(-10deg); }
+[data-mood=unsure] .brow-r { transform: translateY(-2px); }
+[data-mood=yes] .brow, [data-mood=correct] .brow, [data-mood=hint] .brow { transform: translateY(-6px); }
+[data-mood=lose] .brow-l { transform: rotate(-16deg); }
+[data-mood=lose] .brow-r { transform: rotate(16deg); }
+.pupils { transition: transform .3s; }
+[data-mood=thinking] .pupils { transform: translate(4px, -4px); }
+[data-mood=unsure] .pupils { transform: translateX(-4px); }
+[data-mood=lose] .pupils { transform: translateY(3px); }
+
+[data-mood=yes] .host svg { animation: hop .45s ease 2; }
+[data-mood=correct] .host svg { animation: hop .4s ease 5; }
+[data-mood=hint] .host svg { animation: hop .5s ease 1; }
+[data-mood=no] .host svg, [data-mood=wrong] .host svg { animation: shake .5s ease 2; }
+[data-mood=sometimes] .host svg { animation: sway 1.4s ease-in-out infinite; }
+[data-mood=unsure] .host svg { animation: tilt .6s ease forwards; }
+[data-mood=thinking] .host svg { animation: ponder 1.6s ease-in-out infinite; }
+[data-mood=lose] .host svg { animation: droop .9s ease forwards; }
+
+@keyframes hop { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-18px) scale(1.03); } }
+@keyframes shake { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
+@keyframes sway { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes tilt { to { transform: rotate(-9deg); } }
+@keyframes ponder { 0%,100% { transform: rotate(0) translateY(0); } 50% { transform: rotate(4deg) translateY(-4px); } }
+@keyframes droop { to { transform: translateY(10px) rotate(-5deg); filter: grayscale(.7) brightness(.8); } }
+
+.bubble.pop { animation: pop .35s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+#hint.unlock:not(:disabled) { animation: unlock .9s cubic-bezier(.2, 1.6, .4, 1) 2; }
+@keyframes unlock { 0% { transform: scale(1) rotate(0); } 30% { transform: scale(1.25) rotate(-8deg); } 60% { transform: scale(.95) rotate(6deg); } 100% { transform: scale(1) rotate(0); } }
+
+/* ---------- Secret card flip ---------- */
+.card { perspective: 900px; width: 230px; height: 140px; }
+.card-inner { position: relative; width: 100%; height: 100%; transition: transform .9s cubic-bezier(.3, 1.4, .5, 1); transform-style: preserve-3d; }
+.card.flipped .card-inner { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; display: grid; place-items: center; align-content: center; gap: 2px; text-align: center; }
+.face.back { transform: rotateY(180deg); }
+body.lost .score { display: none; }
+
+/* Lose: dim the stage, keep the card lit */
+.stage::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .65); opacity: 0; transition: opacity 1s; z-index: 1; pointer-events: none; }
+body.lost .stage::after { opacity: 1; }
+
+#toast { position: fixed; left: 50%; top: 20px; transform: translate(-50%, -200%); transition: transform .3s; z-index: 70; padding: 10px 18px; border-radius: 10px; background: #111; color: #fff; font: 14px system-ui; }
+#toast.show { transform: translate(-50%, 0); }
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
+
+/* ---------- Mockup-only control panel ---------- */
+.demo { position: fixed; right: 12px; bottom: 12px; z-index: 60; background: rgba(255, 255, 255, .96); color: #111; font: 12px/1.3 system-ui, sans-serif; padding: 10px; border-radius: 10px; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); max-width: 330px; }
+.demo div { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+.demo button { font-size: 11px; padding: 3px 7px; border: 1px solid #bbb; background: #f4f4f4; border-radius: 6px; opacity: 1; }
+.demo a { color: #333; }
+
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr !important; grid-template-areas: "top" "lights" "stage" "controls" "history" !important; }
+  .stage { grid-template-areas: "bubble" "host" "card"; }
+  .demo { left: 12px; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

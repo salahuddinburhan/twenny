@@ -1,0 +1,3 @@
+# Tools that build the player installers (not needed to play or develop)
+pyinstaller>=6.11
+pillow>=11   # only for make_icons.py

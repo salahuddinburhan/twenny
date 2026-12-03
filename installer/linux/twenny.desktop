@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Twenny
+Comment=A game show of twenty yes/no questions
+Exec=twenny
+Icon=twenny
+Categories=Game;
+Terminal=false

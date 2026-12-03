@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup B — Neon Late-Night Show</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Orbitron:wght@500;800&family=Tilt+Neon&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  :root { --bg:#0A0A1F; --panel:#141433; --pink:#FF2E88; --cyan:#00E5FF; --violet:#9D4EDD; --lime:#C6FF3D; --text:#F5F5FF; }
+  body { color: var(--text); font-family: 'Inter', sans-serif; background: var(--bg);
+    background-image: radial-gradient(circle at 15% 10%, rgba(157,78,221,.25), transparent 40%), radial-gradient(circle at 85% 90%, rgba(255,46,136,.18), transparent 40%),
+      linear-gradient(rgba(0,229,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,.05) 1px, transparent 1px);
+    background-size: auto, auto, 40px 40px, 40px 40px; background-attachment: fixed;
+    --confetti: #FF2E88, #00E5FF, #9D4EDD, #C6FF3D, #ffffff; }
+  .app { grid-template-columns: 80px 1.4fr 1fr; grid-template-areas: "top top top" "lights stage history" "lights controls history"; }
+
+  .brand { font-family: 'Tilt Neon'; font-size: clamp(1.6rem, 4vw, 2.6rem); color: #fff; text-shadow: 0 0 6px var(--pink), 0 0 18px var(--pink), 0 0 36px var(--pink); }
+  .cat { font-family: 'Orbitron'; text-transform: uppercase; letter-spacing: .15em; border: 2px solid var(--cyan); padding: 6px 16px; border-radius: 6px; box-shadow: 0 0 10px var(--cyan), inset 0 0 10px rgba(0,229,255,.4); color: var(--cyan); }
+  .count { font-family: 'Orbitron'; font-weight: 800; font-size: 1.6rem; color: var(--lime); text-shadow: 0 0 10px var(--lime); }
+
+  /* 20 vertical level-meter bars */
+  .lights-wrap { background: var(--panel); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 12px 0; display: flex; justify-content: center; }
+  .lights { flex-direction: column-reverse; flex-wrap: nowrap; gap: 6px; }
+  .light { width: 46px; height: 14px; border-radius: 3px; transform: skewX(-12deg); background: #1f1f45; transition: background .3s, box-shadow .3s; }
+  .light.on { --c: color-mix(in oklab, var(--pink) calc(var(--i) * 5%), var(--cyan)); background: var(--c); box-shadow: 0 0 8px var(--c), 0 0 18px var(--c); }
+  body.won .light { animation: rainbow 1.2s linear infinite; animation-delay: calc(var(--i) * -.06s); }
+  @keyframes rainbow { 0% { background: var(--pink); box-shadow: 0 0 14px var(--pink); } 33% { background: var(--cyan); box-shadow: 0 0 14px var(--cyan); } 66% { background: var(--lime); box-shadow: 0 0 14px var(--lime); } 100% { background: var(--pink); box-shadow: 0 0 14px var(--pink); } }
+  body.lost .light.on { animation: off .25s forwards; animation-delay: calc((19 - var(--i)) * .05s); }
+  @keyframes off { to { background: #1f1f45; box-shadow: none; } }
+
+  .stage { background: radial-gradient(ellipse at 50% 100%, rgba(157,78,221,.35), transparent 65%), var(--panel); border-radius: 18px; border: 2px solid var(--violet); box-shadow: 0 0 20px rgba(157,78,221,.6), inset 0 0 40px rgba(157,78,221,.25); }
+  .host svg { filter: drop-shadow(0 0 6px var(--cyan)) drop-shadow(0 0 14px rgba(255,46,136,.5)); }
+  .tip { animation: blink 1.2s steps(1) infinite; }
+  [data-mood=thinking] .tip { animation-duration: .3s; }
+  @keyframes blink { 50% { opacity: .2; } }
+
+  .bubble { font-family: 'Tilt Neon'; font-size: 1.7rem; padding: 10px 24px; border-radius: 12px; border: 2px solid var(--cyan); color: #fff; text-shadow: 0 0 8px var(--cyan); box-shadow: 0 0 12px var(--cyan), inset 0 0 12px rgba(0,229,255,.3); background: rgba(10,10,31,.7); }
+  [data-mood=yes] .bubble, [data-mood=correct] .bubble { border-color: var(--lime); text-shadow: 0 0 8px var(--lime); box-shadow: 0 0 14px var(--lime), inset 0 0 12px rgba(198,255,61,.3); }
+  [data-mood=no] .bubble, [data-mood=wrong] .bubble, [data-mood=lose] .bubble { border-color: var(--pink); text-shadow: 0 0 8px var(--pink); box-shadow: 0 0 14px var(--pink), inset 0 0 12px rgba(255,46,136,.3); }
+  [data-mood=sometimes] .bubble, [data-mood=unsure] .bubble { border-color: var(--violet); text-shadow: 0 0 8px var(--violet); box-shadow: 0 0 14px var(--violet); }
+  [data-mood=hint] .bubble { font-family: 'Inter'; font-size: 1rem; }
+
+  .face { border-radius: 14px; border: 2px solid var(--pink); background: #0d0d26; box-shadow: 0 0 16px var(--pink), inset 0 0 20px rgba(255,46,136,.3); }
+  .face.front { font-family: 'Tilt Neon'; font-size: 4.2rem; color: #fff; text-shadow: 0 0 10px var(--pink), 0 0 30px var(--pink); }
+  .face.back { border-color: var(--lime); box-shadow: 0 0 22px var(--lime), inset 0 0 22px rgba(198,255,61,.3); }
+  .face.back small { font-family: 'Orbitron'; letter-spacing: .2em; color: var(--cyan); font-size: .7rem; }
+  #secret { font-family: 'Tilt Neon'; font-size: 2.1rem; color: #fff; text-shadow: 0 0 10px var(--lime); }
+  .score { font-family: 'Orbitron'; font-weight: 800; color: var(--lime); }
+  body.lost .face.back { border-color: var(--pink); box-shadow: 0 0 22px var(--pink); }
+  body.lost #secret { text-shadow: 0 0 10px var(--pink); }
+
+  .banner { font-family: 'Tilt Neon'; font-size: 3rem; color: #fff; text-shadow: 0 0 8px var(--lime), 0 0 24px var(--lime), 0 0 48px var(--lime); animation: flicker 1.4s linear 1; }
+  body.lost .banner { text-shadow: 2px 0 var(--pink), -2px 0 var(--cyan), 0 0 24px var(--pink); animation: glitch .25s steps(2) 6; }
+  @keyframes flicker { 0%,8%,12%,20%,24% { opacity: 0; } 10%,22%,30%,100% { opacity: 1; } }
+  @keyframes glitch { 0% { transform: translate(-50%, 0); } 50% { transform: translate(calc(-50% + 4px), -2px) skewX(8deg); } 100% { transform: translate(calc(-50% - 3px), 2px); } }
+  body.won::after { content: ""; position: fixed; inset: 0; background: #fff; pointer-events: none; z-index: 35; animation: flash .6s ease-out forwards; }
+  @keyframes flash { from { opacity: .8; } to { opacity: 0; } }
+
+  .history { background: var(--panel); border-radius: 18px; padding: 16px; border: 1px solid rgba(255,255,255,.08); }
+  .history h3 { font-family: 'Orbitron'; font-size: .85rem; letter-spacing: .25em; color: var(--cyan); }
+  .msg .text { padding: 8px 14px; border-radius: 10px; }
+  .msg.host .text { border: 1px solid var(--cyan); color: var(--cyan); background: rgba(0,229,255,.06); }
+  .msg.host.yes .text, .msg.host.correct .text { border-color: var(--lime); color: var(--lime); }
+  .msg.host.no .text, .msg.host.wrong .text, .msg.host.lose .text { border-color: var(--pink); color: var(--pink); }
+  .msg.host.sometimes .text, .msg.host.unsure .text { border-color: var(--violet); color: #d6b3ff; }
+  .msg.player .text { background: linear-gradient(135deg, var(--pink), var(--violet)); color: #fff; }
+
+  .controls { background: var(--panel); padding: 14px; border-radius: 18px; border: 1px solid rgba(255,255,255,.08); }
+  .toggle { border: 1px solid var(--violet); border-radius: 10px; overflow: hidden; }
+  .toggle button { background: transparent; color: var(--text); border: 0; padding: 9px 16px; font-family: 'Orbitron'; font-size: .8rem; letter-spacing: .1em; }
+  .toggle button.on { background: var(--violet); box-shadow: 0 0 14px var(--violet); }
+  .controls input { padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(0,229,255,.4); background: #0d0d26; color: var(--text); font: 1rem 'Inter'; outline: none; }
+  .controls input:focus { box-shadow: 0 0 0 2px var(--cyan), 0 0 16px var(--cyan); }
+  #send, .end button { font-family: 'Orbitron'; font-weight: 800; letter-spacing: .1em; background: var(--pink); color: #fff; border: 0; border-radius: 10px; padding: 11px 22px; box-shadow: 0 0 16px var(--pink); }
+  #hint { background: transparent; color: var(--lime); border: 2px solid var(--lime); border-radius: 10px; padding: 9px 14px; font-weight: 600; }
+  #hint:not(:disabled) { box-shadow: 0 0 14px var(--lime); }
+  .end a { color: var(--cyan); font-family: 'Orbitron'; text-shadow: 0 0 8px var(--cyan); }
+
+  @media (max-width: 860px) {
+    .lights { flex-direction: row; flex-wrap: wrap; }
+    .light { width: 22px; height: 12px; }
+    .lights-wrap { padding: 10px; }
+  }
+</style>
+</head>
+<body>
+<script>window.THEME = { winText: 'CORRECT!', loseText: 'GAME OVER' };</script>
+<div class="app">
+  <header class="top">
+    <div class="brand">twenty questions · live</div>
+    <div class="cat">Category: <span id="category">Animal</span></div>
+    <div class="count"><span id="used">0</span>/20</div>
+  </header>
+
+  <section class="lights-wrap" aria-label="Turns used"><div id="lights" class="lights"></div></section>
+
+  <section class="stage" id="stage" data-mood="idle">
+    <div class="banner" id="banner"></div>
+    <div class="bubble" id="bubble" aria-live="polite"></div>
+    <div class="host" aria-label="Host">
+      <svg viewBox="0 0 200 240">
+        <path d="M40 240 Q46 172 100 166 Q154 172 160 240" fill="#141433" stroke="#9D4EDD" stroke-width="4"/>
+        <rect x="90" y="148" width="20" height="20" fill="#9D4EDD"/>
+        <path d="M82 182 L100 192 L118 182 L118 202 L100 192 L82 202Z" fill="none" stroke="#FF2E88" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M72 32 L56 10" stroke="#FF2E88" stroke-width="3"/><circle class="tip" cx="56" cy="10" r="6" fill="#FF2E88"/>
+        <path d="M128 32 L144 10" stroke="#FF2E88" stroke-width="3"/><circle class="tip" cx="144" cy="10" r="6" fill="#C6FF3D"/>
+        <rect x="30" y="30" width="140" height="120" rx="26" fill="#0d0d26" stroke="#00E5FF" stroke-width="4"/>
+        <rect x="40" y="40" width="120" height="100" rx="18" fill="none" stroke="rgba(0,229,255,.25)" stroke-width="2"/>
+        <rect class="brow brow-l" x="58" y="62" width="28" height="5" rx="2.5" fill="#FF2E88"/>
+        <rect class="brow brow-r" x="114" y="62" width="28" height="5" rx="2.5" fill="#FF2E88"/>
+        <g class="pupils"><circle cx="72" cy="86" r="10" fill="none" stroke="#00E5FF" stroke-width="4"/><circle cx="128" cy="86" r="10" fill="none" stroke="#00E5FF" stroke-width="4"/><circle cx="72" cy="86" r="3" fill="#fff"/><circle cx="128" cy="86" r="3" fill="#fff"/></g>
+        <path class="m m-smile" d="M76 116 Q100 132 124 116" stroke="#C6FF3D" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path class="m m-grin" d="M74 112 Q100 144 126 112Z" stroke="#C6FF3D" stroke-width="4" fill="rgba(198,255,61,.25)" stroke-linejoin="round"/>
+        <path class="m m-frown" d="M78 128 Q100 112 122 128" stroke="#FF2E88" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path class="m m-flat" d="M80 122 H120" stroke="#9D4EDD" stroke-width="4" stroke-linecap="round"/>
+        <path class="m m-wavy" d="M74 122 q6.5 -7 13 0 t13 0 t13 0 t13 0" stroke="#9D4EDD" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle class="m m-o" cx="100" cy="122" r="8" stroke="#00E5FF" stroke-width="4" fill="none"/>
+      </svg>
+    </div>
+    <div class="card" id="card">
+      <div class="card-inner">
+        <div class="face front">?</div>
+        <div class="face back"><small>THE ANSWER</small><strong id="secret"></strong><div class="score">SCORE <span id="score">0</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="history"><h3>TRANSCRIPT</h3><ol id="history"></ol></section>
+
+  <form class="controls" id="form">
+    <div class="toggle"><button type="button" data-mode="ask" class="on">ASK</button><button type="button" data-mode="guess">GUESS</button></div>
+    <input id="text" maxlength="200" autocomplete="off">
+    <span id="counter">0/200</span>
+    <button id="send" type="submit">Ask</button>
+    <button id="hint" type="button">⚡ Hint</button>
+  </form>
+  <div class="end"><button type="button" data-act="reset">PLAY AGAIN</button><a href="#">Leaderboard →</a></div>
+</div>
+
+<div id="toast" role="status"></div>
+<aside class="demo"><b>Mockup controls</b> (fake data)
+  <div><button data-mood-btn="thinking">Thinking</button><button data-mood-btn="yes">Yes</button><button data-mood-btn="no">No</button><button data-mood-btn="sometimes">Sometimes</button><button data-mood-btn="unsure">Unsure</button><button data-mood-btn="hint">Hint</button><button data-mood-btn="wrong">Wrong guess</button></div>
+  <div><button data-act="ten">Unlock hint</button><button data-act="win">Fake win</button><button data-act="lose">Fake lose</button><button data-act="reset">Reset</button></div>
+  <a href="index.html">← All directions</a> · Tip: guess "penguin" to win
+</aside>
+<script src="shared.js"></script>
+</body>
+</html>

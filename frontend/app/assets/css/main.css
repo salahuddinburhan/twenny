@@ -1,0 +1,173 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+/* =========================================================================
+   Retro '70s TV Quiz theme (approved direction A). Fonts are self-hosted by
+   @nuxt/fonts from Google Fonts: Righteous (titles), Bungee (scores), Nunito (body).
+   ========================================================================= */
+@theme static {
+  --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Righteous', ui-sans-serif, system-ui, sans-serif;
+  --font-score: 'Bungee', ui-sans-serif, system-ui, sans-serif;
+
+  /* Core palette */
+  --color-retro-bg: #2B1B17;
+  --color-retro-panel: #3a241c;
+  --color-retro-ink: #120c0a;
+  --color-retro-cream: #F4E1C1;
+  --color-retro-orange: #E8702A;
+  --color-retro-mustard: #F2B134;
+  --color-retro-teal: #2A9D8F;
+  --color-retro-rust: #C1440E;
+
+  /* Shade scales so Nuxt UI can use them as primary / secondary / neutral / warning / error */
+  --color-tangerine-50: #fdf3ec;
+  --color-tangerine-100: #fbe3d1;
+  --color-tangerine-200: #f6c39f;
+  --color-tangerine-300: #f19f6b;
+  --color-tangerine-400: #ec8545;
+  --color-tangerine-500: #E8702A;
+  --color-tangerine-600: #c95a1b;
+  --color-tangerine-700: #a14616;
+  --color-tangerine-800: #7d3715;
+  --color-tangerine-900: #5f2b13;
+  --color-tangerine-950: #351508;
+
+  --color-lagoon-50: #eaf7f5;
+  --color-lagoon-100: #cdebe7;
+  --color-lagoon-200: #9dd8d0;
+  --color-lagoon-300: #66c0b5;
+  --color-lagoon-400: #3eab9e;
+  --color-lagoon-500: #2A9D8F;
+  --color-lagoon-600: #217f74;
+  --color-lagoon-700: #1d665e;
+  --color-lagoon-800: #1a514b;
+  --color-lagoon-900: #17433e;
+  --color-lagoon-950: #0a2724;
+
+  --color-mustard-50: #fef8ea;
+  --color-mustard-100: #fdeec9;
+  --color-mustard-200: #fadc93;
+  --color-mustard-300: #f7c95f;
+  --color-mustard-400: #f5bc47;
+  --color-mustard-500: #F2B134;
+  --color-mustard-600: #d6921a;
+  --color-mustard-700: #b07114;
+  --color-mustard-800: #8c5915;
+  --color-mustard-900: #734915;
+  --color-mustard-950: #422608;
+
+  --color-rust-50: #fdf0ea;
+  --color-rust-100: #fadcce;
+  --color-rust-200: #f4b59b;
+  --color-rust-300: #ec8a63;
+  --color-rust-400: #dd6533;
+  --color-rust-500: #C1440E;
+  --color-rust-600: #a2380c;
+  --color-rust-700: #822e0d;
+  --color-rust-800: #6a2810;
+  --color-rust-900: #582411;
+  --color-rust-950: #301005;
+
+  --color-cocoa-50: #fbf6ee;
+  --color-cocoa-100: #F4E1C1;
+  --color-cocoa-200: #e6cfa8;
+  --color-cocoa-300: #cfb08a;
+  --color-cocoa-400: #a8876a;
+  --color-cocoa-500: #7a5a40;
+  --color-cocoa-600: #5e432f;
+  --color-cocoa-700: #4a3326;
+  --color-cocoa-800: #3a241c;
+  --color-cocoa-900: #2B1B17;
+  --color-cocoa-950: #1a0f0c;
+}
+
+/* Nuxt UI surfaces = cream "cue cards" with dark brown ink */
+:root {
+  --ui-radius: 0.75rem;
+  --ui-bg: #fbf3e4;
+  --ui-bg-muted: #f4e1c1;
+  --ui-bg-elevated: #f4e1c1;
+  --ui-bg-accented: #e6cfa8;
+  --ui-bg-inverted: #2B1B17;
+  --ui-text: #2B1B17;
+  --ui-text-dimmed: #8c6a50;
+  --ui-text-muted: #6b4c36;
+  --ui-text-toned: #4a3326;
+  --ui-text-highlighted: #1a0f0c;
+  --ui-text-inverted: #F4E1C1;
+  --ui-border: #e0c79f;
+  --ui-border-muted: #ead6b4;
+  --ui-border-accented: #cfb08a;
+  --ui-border-inverted: #2B1B17;
+}
+
+/* The studio: chocolate backdrop with a faint mustard sunburst */
+body {
+  background-color: var(--color-retro-bg);
+  background-image: radial-gradient(circle at 50% -10%, #6b3c24, var(--color-retro-bg) 60%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1; /* behind everything, so pop-ups (portalled to <body>) stay on top of the page */
+  background: repeating-conic-gradient(from 0deg at 50% 0%, rgba(242, 177, 52, 0.07) 0 6deg, transparent 6deg 12deg);
+}
+
+/* ---------- Reusable retro pieces ---------- */
+.retro-title {
+  font-family: var(--font-display);
+  color: var(--color-retro-mustard);
+  text-shadow: 3px 3px 0 var(--color-retro-rust), 6px 6px 0 var(--color-retro-teal);
+  line-height: 1.1;
+}
+
+/* cream card with a thick mustard frame and a hard drop shadow */
+.retro-panel {
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  border: 5px solid var(--color-retro-mustard);
+  border-radius: 22px;
+  box-shadow: 6px 6px 0 var(--color-retro-ink);
+}
+.retro-panel-head {
+  background: var(--color-retro-rust);
+  color: var(--color-retro-mustard);
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  border-radius: 16px 16px 0 0;
+  padding: 0.85rem 1.25rem;
+  text-shadow: 2px 2px 0 var(--color-retro-bg);
+}
+
+/* dark dashed "cue card" panel (transcript, controls) */
+.retro-panel-dark {
+  background: var(--color-retro-panel);
+  color: var(--color-retro-cream);
+  border: 4px dashed var(--color-retro-mustard);
+  border-radius: 18px;
+}
+
+/* chunky 3D game-show button: add to a UButton's class */
+.btn-3d {
+  border: 3px solid var(--color-retro-bg) !important;
+  box-shadow: 0 5px 0 var(--color-retro-bg);
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.btn-3d:not(:disabled):active { transform: translateY(4px); box-shadow: 0 1px 0 var(--color-retro-bg); }
+
+.score-digits { font-family: var(--font-score); letter-spacing: 0.04em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
