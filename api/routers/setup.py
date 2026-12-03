@@ -115,7 +115,7 @@ def check_key(api_key: str, model: str) -> tuple[bool, str]:
     except openai.PermissionDeniedError:
         return False, "This key isn't allowed to use that model."
     except openai.NotFoundError:
-        return False, f"The model “{model}” wasn't found for this key. Try gpt-4o-mini."
+        return False, f"The model “{model}” wasn't found for this key. Try gpt-6-luna."
     except openai.RateLimitError as e:
         if "insufficient_quota" in str(e):
             return False, "This key has no credit left. Add credit at platform.openai.com/settings/organization/billing."

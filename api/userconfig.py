@@ -40,7 +40,7 @@ FILE_KEYS = (
     "SMTP_FROM",
     "JWT_SECRET",
 )
-DEFAULT_MODEL = "gpt-4o-mini"
+DEFAULT_MODEL = "gpt-6-luna"  # the model measured in submission/cost_report.md
 
 _lock = threading.Lock()
 # Keys that came from the real environment / .env when the app started (these win over the file).

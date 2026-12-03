@@ -28,7 +28,7 @@ Run everything **from the project folder** (the one with `requirements.txt`). Yo
 |---|---|
 | `Copy-Item .env.example .env` | `cp .env.example .env` |
 
-Fill in `OPENAI_API_KEY=` and `OPENAI_MODEL=` (for example `gpt-4o-mini`). Leave the rest empty to get the same
+Fill in `OPENAI_API_KEY=` and `OPENAI_MODEL=` (for example `gpt-6-luna`, the default). Leave the rest empty to get the same
 behaviour as the installed game (SQLite in your data folder, a generated `JWT_SECRET`). **Never commit or share `.env`.**
 
 If you leave the key out of `.env`, the page shows the same first-run pop-up as the installed game and saves the key

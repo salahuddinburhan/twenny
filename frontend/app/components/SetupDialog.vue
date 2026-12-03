@@ -33,7 +33,7 @@ watch(open, (isOpen) => {
   if (!isOpen) return
   key.value = ''
   keyTest.value = null
-  model.value = status.value?.model ?? 'gpt-4o-mini'
+  model.value = status.value?.model ?? 'gpt-6-luna'
   address.value = status.value?.email_address ?? ''
   appPassword.value = ''
   emailTest.value = null
@@ -182,8 +182,8 @@ async function submit(skipEmail: boolean) {
             :icon="keyTest.ok ? 'i-lucide-circle-check' : 'i-lucide-circle-x'"
             :title="keyTest.message"
           />
-          <UFormField v-if="showAdvanced" label="Model" help="The OpenAI model the host uses. gpt-4o-mini is cheap and quick.">
-            <UInput v-model="model" aria-label="Model" placeholder="gpt-4o-mini" class="w-full" />
+          <UFormField v-if="showAdvanced" label="Model" help="The OpenAI model the host uses. gpt-6-luna is cheap and quick (about $0.0007 a game).">
+            <UInput v-model="model" aria-label="Model" placeholder="gpt-6-luna" class="w-full" />
           </UFormField>
         </section>
 

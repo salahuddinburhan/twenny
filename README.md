@@ -118,9 +118,9 @@ The 🔊 button in the top bar turns sound effects on or off.
 
 The game uses **your own OpenAI key**, so OpenAI charges **your** account for each game.
 A full 20-move game costs on average **about $0.0007 (less than a tenth of a cent)**: measured over 20 test
-games with the model **gpt-6-luna** at $0.10 / $0.50 per million input / output tokens
+games with the default model **gpt-6-luna** at $0.10 / $0.50 per million input / output tokens
 (see [submission/cost_report.md](submission/cost_report.md)). That's about **$0.07 for 100 games**.
-You choose the model under **Advanced** in the pop-up; other models cost more or less.
+You can pick a different model under **Advanced** in the pop-up; other models cost more or less.
 
 Your key never leaves your computer except to go to OpenAI. The page only ever shows it masked (`••••••••abcd`).
 
